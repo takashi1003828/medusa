@@ -17,6 +17,8 @@ public class MoveStateSO : ScriptableObject
     [SerializeField] private float _jumpHeight = 1f;
     [SerializeField] private float _jumpCutMultiplier = 3f;
     [SerializeField] private float _gravityMultiplier = 2f;
+    [SerializeField] private float _coyoteTime = 0.1f;
+    [SerializeField] private float _jumpBufferTime = 0.1f;
 
 
     public float GroundAcceleration => _groundAcceleration;
@@ -28,4 +30,6 @@ public class MoveStateSO : ScriptableObject
     public float JumpHeight => _jumpHeight;
     public float JumpCutMultiplier => _jumpCutMultiplier;
     public float Gravity => _gravity * _gravityMultiplier;
+    public float CoyoteTime => _coyoteTime;
+    public float JumpBufferTime => _jumpBufferTime;
 }

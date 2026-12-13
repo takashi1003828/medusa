@@ -21,3 +21,5 @@ MonoBehaviour:
   _wallCheckHeightRatio: 0.9
   _ceilingCheckThickness: 0.05
   _ceilingCheckWidthRatio: 0.9
+  _castInset: 0.02
+  _skinWidth: 0.01
