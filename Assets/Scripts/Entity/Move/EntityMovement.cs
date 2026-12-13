@@ -1,9 +1,12 @@
+using System.Xml.Serialization;
 using UnityEngine;
 
 public class EntityMovement
 {
     private readonly MoveStateSO _moveState;
     private bool _isJumpCut;
+    private float _coyoteTimer;
+    private float _jumpBufferTimer;
 
     public EntityMovement(MoveStateSO moveState)
     {
@@ -11,11 +14,23 @@ public class EntityMovement
     }
     public void Tick(float deltaTime, InputData inputData, CollisionData collisionData, ref Vector2 velocity)
     {
+        UpdateTimer(ref _coyoteTimer, _moveState.CoyoteTime, collisionData.IsGrounded, deltaTime);
+        UpdateTimer(ref _jumpBufferTimer, _moveState.JumpBufferTime, inputData.JumpPressed, deltaTime);
         UpdateHorizontalVelocity(inputData, collisionData, deltaTime, ref velocity);
         HandleJump(inputData, collisionData, ref velocity);
         ApplyGravity(inputData, deltaTime, ref velocity);
     }
-
+    private void UpdateTimer(ref float timer, float duration, bool reset, float deltaTime)
+    {
+        if(reset)
+        {
+            timer = duration;
+            return;
+        }
+        //ジャンプを一回押すと入力を保存しておく
+        timer -= deltaTime;
+        timer = Mathf.Max(timer, 0f);
+    }
     private void UpdateHorizontalVelocity(InputData inputData, CollisionData collisionData, float deltaTime, ref Vector2 velocity)
     {
         if (inputData.MoveAxis == 0f)
@@ -36,11 +51,17 @@ public class EntityMovement
 
     private void HandleJump(InputData inputData, CollisionData collisionData, ref Vector2 velocity)
     {
-        if (!inputData.JumpPressed || !collisionData.IsGrounded)
+        //接地 or コヨーテタイムありでジャンプ可能
+        bool canJump = collisionData.IsGrounded || _coyoteTimer > 0f;
+        //ジャンプボタン押下 or ジャンプバッファありでジャンプリクエスト
+        bool hasJumpRequest = inputData.JumpPressed || _jumpBufferTimer > 0f;
+        if (!canJump || !hasJumpRequest)
         {
             return;
         }
         _isJumpCut = false;
+        _coyoteTimer = 0f;
+        _jumpBufferTimer = 0f;
         //初速度を計算
         float jumpVelocity = Mathf.Sqrt(-2 * _moveState.Gravity * _moveState.JumpHeight);
         velocity.y = jumpVelocity;
