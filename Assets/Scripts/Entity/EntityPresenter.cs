@@ -48,4 +48,8 @@ public class EntityPresenter : MonoBehaviour
         //実際の移動処理
         transform.position += (Vector3)_movementResult.Displacement;
     }
+    void OnDrawGizmosSelected()
+    {
+        _collisionChecker?.DrawGizmos();
+    }
 }

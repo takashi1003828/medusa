@@ -20,6 +20,7 @@ public class EntityMovement
     {
         if (inputData.MoveAxis == 0f)
         {
+            //空中では摩擦による減速は考えない
             float deceleration = collisionData.IsGrounded ? _moveState.Deceleration : 0f;
             //減速処理
             velocity.x = Mathf.MoveTowards(velocity.x, 0f, deceleration * deltaTime);
@@ -30,7 +31,6 @@ public class EntityMovement
         //目標スピードを決定
         float maxSpeed = inputData.DashHeld ? _moveState.MaxDashSpeed : _moveState.MaxWalkSpeed;
         float targetSpeed = inputData.MoveAxis * maxSpeed;
-
         velocity.x = Mathf.MoveTowards(velocity.x, targetSpeed, acceleration * deltaTime);
     }
 
