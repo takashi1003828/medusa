@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb9f2b55ecd724318b926ac52bcd846f, type: 3}
+  m_Name: CollisionSetting
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionSettingSO
+  _terrainLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  _groundCheckThickness: 0.05
+  _groundCheckWidthRatio: 0.9
+  _wallCheckThickness: 0.05
+  _wallCheckHeightRatio: 0.9
+  _ceilingCheckThickness: 0.05
+  _ceilingCheckWidthRatio: 0.9

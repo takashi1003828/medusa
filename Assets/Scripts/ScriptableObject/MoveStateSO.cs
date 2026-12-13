@@ -1,0 +1,31 @@
+using UnityEngine;
+[CreateAssetMenu(fileName = "NewMoveState", menuName = "Status/MoveState")]
+public class MoveStateSO : ScriptableObject
+{
+    [Header("加速度")]
+    [SerializeField] private float _groundAcceleration = 30f;
+    [SerializeField] private float _airAcceleration = 10f;
+    [SerializeField] private float _deceleration = 40f;
+    [SerializeField] private float _gravity = -9.81f;
+
+    [Header("最大速度")]
+    [SerializeField] private float _maxWalkSpeed = 5f;
+    [SerializeField] private float _maxDashSpeed = 10f;
+    [SerializeField] private float _maxFallSpeed = 5f;
+
+    [Header("ジャンプステータス")]
+    [SerializeField] private float _jumpHeight = 1f;
+    [SerializeField] private float _jumpCutMultiplier = 3f;
+    [SerializeField] private float _gravityMultiplier = 2f;
+
+
+    public float GroundAcceleration => _groundAcceleration;
+    public float AirAcceleration => _airAcceleration;
+    public float Deceleration => _deceleration;
+    public float MaxWalkSpeed => _maxWalkSpeed;
+    public float MaxDashSpeed => _maxDashSpeed;
+    public float MaxFallSpeed => _maxFallSpeed;
+    public float JumpHeight => _jumpHeight;
+    public float JumpCutMultiplier => _jumpCutMultiplier;
+    public float Gravity => _gravity * _gravityMultiplier;
+}
