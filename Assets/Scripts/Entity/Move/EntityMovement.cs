@@ -1,4 +1,3 @@
-using System.Xml.Serialization;
 using UnityEngine;
 
 public class EntityMovement
@@ -12,11 +11,22 @@ public class EntityMovement
     {
         _moveState = moveState;
     }
-    public void Tick(float deltaTime, InputData inputData, CollisionData collisionData, ref Vector2 velocity)
+    public void Tick(float deltaTime, InputData inputData, CollisionData collisionData, ref Vector2 velocity, in MovementRequest movementRequest)
     {
+        //動作タイマーの更新
         UpdateTimer(ref _coyoteTimer, _moveState.CoyoteTime, collisionData.IsGrounded, deltaTime);
         UpdateTimer(ref _jumpBufferTimer, _moveState.JumpBufferTime, inputData.JumpPressed, deltaTime);
-        UpdateHorizontalVelocity(inputData, collisionData, deltaTime, ref velocity);
+
+        //アクションによる横移動 or 通常横移動
+        if(movementRequest.HasHorizontalVelocity)
+        {
+            velocity.x = movementRequest.HorizontalVelocity;
+        }
+        else
+        {
+            UpdateHorizontalVelocity(inputData, collisionData, deltaTime, ref velocity);
+        }
+
         HandleJump(inputData, collisionData, ref velocity);
         ApplyGravity(inputData, deltaTime, ref velocity);
     }

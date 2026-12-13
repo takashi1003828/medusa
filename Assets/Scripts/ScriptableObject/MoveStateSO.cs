@@ -20,6 +20,11 @@ public class MoveStateSO : ScriptableObject
     [SerializeField] private float _coyoteTime = 0.1f;
     [SerializeField] private float _jumpBufferTime = 0.1f;
 
+     [Header("アクションステータス")]
+     [SerializeField] private float _slideInitialSpeed = 12f;
+     [SerializeField] private float _slideDeceleration = 20f;
+     [SerializeField] private float _slideDuration = 0.5f;
+
 
     public float GroundAcceleration => _groundAcceleration;
     public float AirAcceleration => _airAcceleration;
@@ -32,4 +37,7 @@ public class MoveStateSO : ScriptableObject
     public float Gravity => _gravity * _gravityMultiplier;
     public float CoyoteTime => _coyoteTime;
     public float JumpBufferTime => _jumpBufferTime;
+    public float SlideInitialSpeed => _slideInitialSpeed;
+    public float SlideDeceleration => _slideDeceleration;
+    public float SlideDuration => _slideDuration;
 }
