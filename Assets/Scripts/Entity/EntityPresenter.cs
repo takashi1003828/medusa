@@ -10,10 +10,11 @@ public class EntityPresenter : MonoBehaviour
 
     private EntityMovement _entityMovement;
     private CollisionChecker _collisionChecker;
+    private MovementResult _movementResult = default;
     void Awake()
     {
         Collider2D entityCollider = GetComponent<Collider2D>();
-        if(
+        if (
             _inputReader == null ||
             _moveState == null ||
             _collisionSetting == null ||
@@ -24,9 +25,9 @@ public class EntityPresenter : MonoBehaviour
             enabled = false;
             return;
         }
-        _entityMovement = new EntityMovement(_moveState, transform);    
-        _collisionChecker = new CollisionChecker(_collisionSetting, entityCollider);
-        
+        _entityMovement = new EntityMovement(_moveState);
+        _collisionChecker = new CollisionChecker(_collisionSetting, entityCollider,ref _movementResult);
+
     }
     void Update()
     {
@@ -35,13 +36,16 @@ public class EntityPresenter : MonoBehaviour
 
     private void Tick(float deltaTime)
     {
-
         //入力取得
         InputData entityInputData = _inputReader.GetInputData();
-        //当たり判定
-        CollisionData collisionData = _collisionChecker.Tick();
-        //動く処理
-        _entityMovement.Tick(deltaTime, entityInputData, collisionData);
 
+        //希望速度
+         _entityMovement.Tick(deltaTime, entityInputData, _movementResult.Collision, ref _movementResult.Velocity);
+
+        //当たり判定
+        _collisionChecker.ResolveMovement( ref _movementResult,deltaTime);
+
+        //実際の移動処理
+        transform.position += (Vector3)_movementResult.Displacement;
     }
 }
