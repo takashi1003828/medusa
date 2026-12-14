@@ -22,3 +22,10 @@ MonoBehaviour:
   _jumpHeight: 3
   _jumpCutMultiplier: 3
   _gravityMultiplier: 4
+  _coyoteTime: 0.1
+  _jumpBufferTime: 0.1
+  _slideInitialSpeed: 15
+  _slideDeceleration: 20
+  _slideDuration: 0.8
+  _slideCollider: {x: 1.7, y: 0.8}
+  _slideOffset: -0.45

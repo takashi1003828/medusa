@@ -34,7 +34,7 @@ public class EntityPresenter : MonoBehaviour
         }
         _entityMovement = new EntityMovement(_moveState);
         _collisionChecker = new CollisionChecker(_collisionSetting, entityCollider,ref _movementResult);
-
+        //特殊アクションがあれば取得
         TryGetComponent<ActionController>(out _actionController);
     }
     void Update()
