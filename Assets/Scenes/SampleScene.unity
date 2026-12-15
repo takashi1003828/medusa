@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -256,6 +257,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95a02bcc328a54a40ae5ca29130ff808, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraController
+  _targetEntity: {fileID: 2033724231}
+  _cameraState: {fileID: 11400000, guid: 2b8bab3ac22f24cf58f1ed25a0be35a4, type: 2}
 --- !u!1 &541486579
 GameObject:
   m_ObjectHideFlags: 0
@@ -283,8 +298,8 @@ Transform:
   m_GameObject: {fileID: 541486579}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.52, y: 0.8567, z: 0}
-  m_LocalScale: {x: 2.2198699, y: 8.054417, z: 1}
+  m_LocalPosition: {x: 12.1583, y: 2.2292, z: 0}
+  m_LocalScale: {x: 9.496603, y: 5.3094716, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 738713696}
@@ -737,8 +752,8 @@ Transform:
   m_GameObject: {fileID: 1041071151}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.4324, y: -4.1004, z: 0}
-  m_LocalScale: {x: 18.578249, y: 1.9164152, z: 1}
+  m_LocalPosition: {x: 0.4977, y: -4.2093, z: 0}
+  m_LocalScale: {x: 33.698982, y: 2.1343117, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 738713696}
