@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 [CreateAssetMenu (fileName = "CollisionSetting", menuName = "Collision/CollisionSetting")]
 public class CollisionSettingSO : ScriptableObject
