@@ -16,5 +16,5 @@ MonoBehaviour:
   _smoothTime: {x: 0.15, y: 0.4}
   _cameraZPosition: -10
   _deadZoneSize: {x: 2, y: 3}
-  _lookAheadDistance: 2.5
+  _lookAheadDistance: 4
   _lookAheadSmoothTime: 0.3
