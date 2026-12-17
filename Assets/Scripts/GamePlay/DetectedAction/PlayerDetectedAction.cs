@@ -41,7 +41,6 @@ public class PlayerDetectedAction : MonoBehaviour
         {
             return;
         }
-        Debug.Log("見つかった。ゲームオーバー");
         _entityPresenter.enabled = false;
         _isPetrified = true;
         GameOver?.Invoke();
