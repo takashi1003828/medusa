@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class MedusaDitectionTarget : MonoBehaviour
+public class MedusaDetectionTarget : MonoBehaviour
 {
     [SerializeField] private HideChecker _hideChecker;
     [SerializeField] private MedusaController _medusaController;

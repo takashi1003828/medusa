@@ -1,10 +1,11 @@
 using UnityEngine;
 using System;
+using Unity.VisualScripting;
 
-public class EntityPresenter : MonoBehaviour
+public class EntityPresenter : MonoBehaviour, IPoolable
 {
     [field: SerializeField]
-    public LocomotionState CurrentLocomotionState {get; private set; }
+    public LocomotionState CurrentLocomotionState { get; private set; }
     [Header("入力")]
     [SerializeField] private InputReaderBase _inputReader;
     [Header("ステータス/設定")]
@@ -14,10 +15,12 @@ public class EntityPresenter : MonoBehaviour
     private EntityMovement _entityMovement;
     private CollisionChecker _collisionChecker;
     private ActionController _actionController;
+    private ReactionController _reactionController;
     private MovementResult _movementResult = default;
 
     public event Action<LocomotionState, LocomotionState> OnLocomotionStateChanged;
-    
+    public event Action<ReactionState, ReactionState> OnReactionStateChanged;
+
     void Awake()
     {
         Collider2D entityCollider = GetComponent<Collider2D>();
@@ -33,29 +36,61 @@ public class EntityPresenter : MonoBehaviour
             return;
         }
         _entityMovement = new EntityMovement(_moveState);
-        _collisionChecker = new CollisionChecker(_collisionSetting, entityCollider,ref _movementResult);
+        _collisionChecker = new CollisionChecker(_collisionSetting, entityCollider, ref _movementResult);
+        _reactionController = new ReactionController();
         //特殊アクションがあれば取得
         TryGetComponent<ActionController>(out _actionController);
+        //主にエネミー用の判定取得
+        _inputReader.SetUpInput(entityCollider);
+
     }
     void Update()
     {
         Tick(Time.deltaTime);
     }
+    //リアクション処理
+    public bool TryStartReaction(ReactionState reaction)
+    {
+        ReactionState previous = _reactionController.CurrentReactionState;
+        if(!_reactionController.TryEnterReaction(reaction))
+        {
+            return false;
+        }
+        //リアクションイベント（スタート）
+        OnReactionStateChanged?.Invoke(previous, _reactionController.CurrentReactionState);
+        return true;
+    }
+    public void EndReaction(ReactionState reaction)
+    {
+        ReactionState previous = _reactionController.CurrentReactionState;
+        if(!_reactionController.EndReactoin(reaction))
+        {
+            return;
+        }
+        //リアクションイベント（解除）
+        OnReactionStateChanged?.Invoke(previous, _reactionController.CurrentReactionState);
+        
+    }
 
     private void Tick(float deltaTime)
     {
+        if(CheckReaction())
+        {
+            return;
+        }
         //入力取得
-        InputData entityInputData = _inputReader.GetInputData();
-
-        //独自アクションによる動作リクエストの作成
+        InputData entityInputData = _inputReader.GetInputData(_movementResult.Collision, deltaTime);
+        //アクションによる動作リクエストの初期化
         MovementRequest movementRequest = default;
-        UpdateActionController(deltaTime, entityInputData, _movementResult, ref movementRequest);
-
+        if (_actionController != null)
+        {
+            UpdateActionController(deltaTime, entityInputData, _movementResult, ref movementRequest);
+        }
         //速度の計算
-        _entityMovement.Tick(deltaTime, entityInputData, _movementResult.Collision,  ref _movementResult.Velocity, in movementRequest);
+        _entityMovement.Tick(deltaTime, entityInputData, _movementResult.Collision, ref _movementResult.Velocity, in movementRequest);
 
         //当たり判定
-        _collisionChecker.ResolveMovement( ref _movementResult,deltaTime);
+        _collisionChecker.ResolveMovement(ref _movementResult, deltaTime);
 
         //実際の移動処理
         transform.position += (Vector3)_movementResult.Displacement;
@@ -65,9 +100,9 @@ public class EntityPresenter : MonoBehaviour
 
     private void UpdateLocomotionState()
     {
-        LocomotionState nextState= LocomotionStateResolver.Resolve(in _movementResult, _moveState.MaxWalkSpeed);
+        LocomotionState nextState = LocomotionStateResolver.Resolve(in _movementResult, _moveState.MaxWalkSpeed);
         //ステートが変動しなければリターン
-        if(CurrentLocomotionState == nextState)
+        if (CurrentLocomotionState == nextState)
         {
             return;
         }
@@ -76,21 +111,41 @@ public class EntityPresenter : MonoBehaviour
         OnLocomotionStateChanged?.Invoke(previousState, nextState);
     }
 
-    private void UpdateActionController(float deltaTime, InputData inputData, MovementResult movementResult,ref MovementRequest movementRequest)
+    private void UpdateActionController(float deltaTime, InputData inputData, MovementResult movementResult, ref MovementRequest movementRequest)
     {
-        if(_actionController == null)
+        if (_actionController == null)
         {
             return;
         }
-        if(!_actionController.isActiveAndEnabled)
+        if (!_actionController.isActiveAndEnabled)
         {
             return;
         }
         _actionController.Tick(deltaTime, inputData, movementResult, ref movementRequest);
     }
+    private bool CheckReaction()
+    {
+        if(!_reactionController.IsMovementLock)
+        {
+            return false;
+        }
+        _movementResult.Velocity = Vector2.zero;
+        return true;
+    }
 
     void OnDrawGizmosSelected()
     {
         _collisionChecker?.DrawGizmos();
+    }
+
+    void IPoolable.OnSpawn()
+    {
+        _movementResult = default;
+        _reactionController.ResetReaction();
+        _entityMovement.ResetEntityMovement();
+        CurrentLocomotionState = LocomotionState.Idle;
+    }
+    void IPoolable.OnDespawn()
+    {
     }
 }

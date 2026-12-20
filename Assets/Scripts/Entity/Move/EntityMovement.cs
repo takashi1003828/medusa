@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class EntityMovement
@@ -10,6 +11,12 @@ public class EntityMovement
     public EntityMovement(MoveStateSO moveState)
     {
         _moveState = moveState;
+    }
+    public void ResetEntityMovement()
+    {
+        _isJumpCut = default;
+        _coyoteTimer = default;
+        _jumpBufferTimer = default;
     }
     public void Tick(float deltaTime, InputData inputData, CollisionData collisionData, ref Vector2 velocity, in MovementRequest movementRequest)
     {
