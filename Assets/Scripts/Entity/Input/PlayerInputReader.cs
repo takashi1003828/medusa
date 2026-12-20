@@ -37,8 +37,12 @@ public class PlayerInputReader : InputReaderBase
             enabled = false;
             return;
         }
-    } 
-    override public InputData GetInputData()
+    }
+    public override void SetUpInput(Collider2D collider)
+    {
+        //Enemyのみ
+    }
+    override public InputData GetInputData(in CollisionData collisionData,in float deltaTime)
     {
         InputData inputData = default;
         //左右移動

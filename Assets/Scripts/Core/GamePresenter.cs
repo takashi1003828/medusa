@@ -13,7 +13,7 @@ public class GamePresenter : MonoBehaviour
     [SerializeField] private PlayerClearChecker _playerClearChecker;
     void Awake()
     {
-        if(_playerDetectedAction == null ||
+        if (_playerDetectedAction == null ||
         _playerClearChecker == null)
         {
             Debug.LogError($"{this}SerializeFieldが未割り当てです。");
@@ -22,15 +22,15 @@ public class GamePresenter : MonoBehaviour
         }
         try
         {
-            _retryAction = InputSystem.actions.FindAction(_retryPath,throwIfNotFound: true);
+            _retryAction = InputSystem.actions.FindAction(_retryPath, throwIfNotFound: true);
         }
-        catch(KeyNotFoundException e)
+        catch (KeyNotFoundException e)
         {
             Debug.LogError($"指定されたアクションが見つかりません: {e.Message}");
             enabled = false;
             return;
         }
-        catch(NullReferenceException)
+        catch (NullReferenceException)
         {
             Debug.LogError("InputActionAsset がアサインされていません。");
             enabled = false;
@@ -41,22 +41,22 @@ public class GamePresenter : MonoBehaviour
     void OnEnable()
     {
         _retryAction.performed += HandleRetry;
-        _playerDetectedAction.GameOver += ChangeFailed;
+        _playerDetectedAction.PlayerPetrified += ChangeFailed;
         _playerClearChecker.GameClear += ChangeClear;
         UpdateRetryAvailability();
     }
     void OnDisable()
     {
-        if(_retryAction != null)
+        if (_retryAction != null)
         {
             _retryAction.performed -= HandleRetry;
             _retryAction.Disable();
         }
-        if(_playerDetectedAction != null)
+        if (_playerDetectedAction != null)
         {
-            _playerDetectedAction.GameOver -= ChangeFailed;
+            _playerDetectedAction.PlayerPetrified -= ChangeFailed;
         }
-        if(_playerClearChecker != null)
+        if (_playerClearChecker != null)
         {
             _playerClearChecker.GameClear -= ChangeClear;
         }
@@ -65,7 +65,7 @@ public class GamePresenter : MonoBehaviour
     private void HandleRetry(InputAction.CallbackContext context)
     {
         Scene currentScene = SceneManager.GetActiveScene();
-        SceneManager.LoadScene(currentScene.buildIndex);    
+        SceneManager.LoadScene(currentScene.buildIndex);
     }
     private void ChangeClear()
     {
@@ -77,7 +77,7 @@ public class GamePresenter : MonoBehaviour
     }
     private void ChangeGameState(GameState nextState)
     {
-        if(LimitStateChange(nextState))
+        if (LimitStateChange(nextState))
         {
             return;
         }
@@ -93,13 +93,13 @@ public class GamePresenter : MonoBehaviour
 
     private void UpdateRetryAvailability()
     {
-        if(_currentGameState == GameState.Failed ||
+        if (_currentGameState == GameState.Failed ||
         _currentGameState == GameState.Cleared)
         {
             Debug.Log("rキーでリトライ");
             _retryAction.Enable();
             return;
         }
-        _retryAction.Disable();        
+        _retryAction.Disable();
     }
 }

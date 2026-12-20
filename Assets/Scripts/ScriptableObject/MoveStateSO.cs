@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 [CreateAssetMenu(fileName = "NewMoveState", menuName = "Status/MoveState")]
 public class MoveStateSO : ScriptableObject
@@ -27,6 +28,7 @@ public class MoveStateSO : ScriptableObject
 
      [SerializeField] private Vector2 _slideCollider = new Vector2(1.7f, 0.8f);
      [SerializeField] private Vector2 _slideOffset =new Vector2(0f, -0.45f);
+     
 
 
     public float GroundAcceleration => _groundAcceleration;
@@ -45,4 +47,5 @@ public class MoveStateSO : ScriptableObject
     public float SlideDuration => _slideDuration;
     public Vector2 SlideCollider => _slideCollider;
     public Vector2 SlideOffset => _slideOffset;
+    
 }
