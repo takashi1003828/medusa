@@ -5,6 +5,8 @@ public class EnemyPool : MonoBehaviour
 {
     [SerializeField] private Enemy _enemyPrefab;
     [SerializeField] private MedusaController _medusaController;
+    [SerializeField] private PetrifiedEnemyManager _petrifiedEnemyManager;
+    [SerializeField] private Camera _camera;
     [SerializeField, Min(0)] private int _initialPoolSize;
     private bool _isInitialized;
 
@@ -12,7 +14,9 @@ public class EnemyPool : MonoBehaviour
     void Awake()
     {
         if(_enemyPrefab == null ||
-        _medusaController == null)
+        _medusaController == null ||
+        _petrifiedEnemyManager == null ||
+        _camera == null)
         {
             Debug.LogError($"{this}SerializeFieldが未割り当てです。");
             enabled = false;
@@ -38,6 +42,7 @@ public class EnemyPool : MonoBehaviour
         if(!_isInitialized)
         {
             Debug.LogError("Poolの初期化が失敗しています。",this);
+            return null;
         }
         Enemy newEnemy;
         if(_pool.Count > 0)
@@ -65,7 +70,7 @@ public class EnemyPool : MonoBehaviour
     {
         //エネミーを初期化して作成。
         Enemy enemy = Instantiate(_enemyPrefab, transform);
-        enemy.Initialize(_medusaController);
+        enemy.Initialize(_medusaController,_petrifiedEnemyManager, _camera);
         return enemy;
 
     }
