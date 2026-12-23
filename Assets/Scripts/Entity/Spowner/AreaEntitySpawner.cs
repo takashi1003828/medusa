@@ -10,15 +10,18 @@ public class AreaEntitySpawner : MonoBehaviour
 
     private Enemy _currentEnemy;
     private bool _canSpawn = true;
+    private bool _canDespawn;
 
     void Update()
     {
-        if(_currentEnemy != null)
-        {
-            return;
-        }
         float distanceToPlayer = Vector2.Distance(transform.position, _player.position);
 
+        if(_currentEnemy != null)
+        {
+            //エネミーがいるかつスポナーから離れるとでスポーンフラグオン
+            _canDespawn =  distanceToPlayer > _resetDistance;
+            return;
+        }
         if(distanceToPlayer > _resetDistance)
         {
             _canSpawn = true;
@@ -31,6 +34,7 @@ public class AreaEntitySpawner : MonoBehaviour
         if(distanceToPlayer < _spawnDistance)
         {
             SpawnEnemy();
+            _canDespawn = false;
         }
     }
 
@@ -49,6 +53,10 @@ public class AreaEntitySpawner : MonoBehaviour
 
     private void HandleDespawnRequested(Enemy enemy)
     {
+        if(!_canDespawn)
+        {
+            return;
+        }
         //消える：_currentEnemyが解除され、active(false)に。
         if(TryStopTrackingEnemy(enemy))
         {
@@ -58,13 +66,12 @@ public class AreaEntitySpawner : MonoBehaviour
 
     private void HandlePetrified(Enemy enemy)
     {
-        //石化：管理のみ解除。石化Managerで人数を管理。
-        _currentEnemy = null;
+        TryStopTrackingEnemy(enemy);
     }
 
     private bool TryStopTrackingEnemy(Enemy enemy)
     {
-        if(_currentEnemy != enemy)
+        if(_currentEnemy != enemy )
         {
             return false;
         }
