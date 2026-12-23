@@ -1,4 +1,4 @@
-using System;
+using Unity.Burst.Intrinsics;
 using UnityEngine;
 [CreateAssetMenu(fileName = "NewMoveState", menuName = "Status/MoveState")]
 public class MoveStateSO : ScriptableObject
@@ -21,15 +21,18 @@ public class MoveStateSO : ScriptableObject
     [SerializeField] private float _coyoteTime = 0.1f;
     [SerializeField] private float _jumpBufferTime = 0.1f;
 
-     [Header("アクションステータス")]
-     [SerializeField] private float _slideInitialSpeed = 12f;
-     [SerializeField] private float _slideDeceleration = 20f;
-     [SerializeField] private float _slideDuration = 0.5f;
+    [Header("アクションステータス")]
+    [SerializeField] private float _slideInitialSpeed = 12f;
+    [SerializeField] private float _slideDeceleration = 20f;
+    [SerializeField] private float _slideDuration = 0.5f;
+    [SerializeField] private Vector2 _slideCollider = new Vector2(1.7f, 0.8f);
+    [SerializeField] private Vector2 _slideOffset = new Vector2(0f, -0.45f);
 
-     [SerializeField] private Vector2 _slideCollider = new Vector2(1.7f, 0.8f);
-     [SerializeField] private Vector2 _slideOffset =new Vector2(0f, -0.45f);
-     
+    [SerializeField] private Vector2 _throwDistance = new Vector2(4f, 3f);
 
+    [SerializeField] private Vector2 _grabSize = new Vector2(1f, 2f);
+    [SerializeField] private Vector2 _grabOffset = new Vector2(1f, 0f);
+    [SerializeField] private float _throwWaitTime = 0.15f;
 
     public float GroundAcceleration => _groundAcceleration;
     public float AirAcceleration => _airAcceleration;
@@ -47,5 +50,8 @@ public class MoveStateSO : ScriptableObject
     public float SlideDuration => _slideDuration;
     public Vector2 SlideCollider => _slideCollider;
     public Vector2 SlideOffset => _slideOffset;
-    
+    public Vector2 ThrowDistance => _throwDistance;
+    public Vector2 GrabSize => _grabSize;
+    public Vector2 GrabOffset => _grabOffset;
+    public float ThrowWaitTime => _throwWaitTime;
 }

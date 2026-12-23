@@ -25,17 +25,17 @@ public class EntityMovement
         UpdateTimer(ref _jumpBufferTimer, _moveState.JumpBufferTime, inputData.JumpPressed, deltaTime);
 
         //アクションによる横移動 or 通常横移動
-        if(movementRequest.HasHorizontalVelocity)
+        if(movementRequest.HasActionVelocity)
         {
-            velocity.x = movementRequest.HorizontalVelocity;
+            velocity = movementRequest.RequestVelocity;
         }
         else
         {
             UpdateHorizontalVelocity(inputData, collisionData, deltaTime, ref velocity);
         }
 
-        HandleJump(inputData, collisionData, ref velocity);
-        ApplyGravity(inputData, deltaTime, ref velocity);
+        HandleJump(inputData, collisionData, ref velocity, movementRequest);
+        ApplyGravity(inputData, deltaTime, ref velocity, movementRequest);
     }
     private void UpdateTimer(ref float timer, float duration, bool reset, float deltaTime)
     {
@@ -66,10 +66,11 @@ public class EntityMovement
         velocity.x = Mathf.MoveTowards(velocity.x, targetSpeed, acceleration * deltaTime);
     }
 
-    private void HandleJump(InputData inputData, CollisionData collisionData, ref Vector2 velocity)
+    private void HandleJump(InputData inputData, CollisionData collisionData, ref Vector2 velocity, in MovementRequest movementRequest)
     {
         //接地 or コヨーテタイムありでジャンプ可能
-        bool canJump = collisionData.IsGrounded || _coyoteTimer > 0f;
+        //ジャンプ禁止のリクエストも受ける。
+        bool canJump = (collisionData.IsGrounded || _coyoteTimer > 0f) && !movementRequest.DisableJump;
         //ジャンプボタン押下 or ジャンプバッファありでジャンプリクエスト
         bool hasJumpRequest = inputData.JumpPressed || _jumpBufferTimer > 0f;
         if (!canJump || !hasJumpRequest)
@@ -84,11 +85,15 @@ public class EntityMovement
         velocity.y = jumpVelocity;
     }
 
-    private void ApplyGravity(InputData inputData, float deltaTime, ref Vector2 velocity)
+    private void ApplyGravity(InputData inputData, float deltaTime, ref Vector2 velocity, in MovementRequest movementRequest)
     {
+        //アクションのリクエストによってジャンプカットを許可しない
+        bool canJumpcut = !movementRequest.IgnoreJumpCut;
         float gravity = _moveState.Gravity;
-        if (velocity.y > 0f)
+        //通常重力を求めるかジャンプカットをするのか
+        if (velocity.y > 0f && canJumpcut)
         {
+            //一度ボタンを離すと次のジャンプまでフラグはtureに。
             if (!inputData.JumpHeld)
             {
                 _isJumpCut = true;

@@ -7,9 +7,10 @@ public class EnemyInput : InputReaderBase, IPoolable
     [SerializeField] private EntityPresenter _enemyPresenter;
     private EnemyStateMachine _stateMachine;
     private float _patrolDirection;
+    public bool CanBeGrabbed => _stateMachine.CurrentEnemyState != EnemyState.Chase && _stateMachine.CurrentEnemyState != EnemyState.Grab;
     void Awake()
     {
-        if(_enemyPresenter == null ||
+        if (_enemyPresenter == null ||
         _enemyAISetting == null)
         {
             Debug.Log($"{this}SerializeFieldが参照されていません");
@@ -88,6 +89,6 @@ public class EnemyInput : InputReaderBase, IPoolable
     }
     void IPoolable.OnDespawn()
     {
-        
+
     }
 }

@@ -1,5 +1,9 @@
+using UnityEngine;
+
 public struct MovementRequest
 {
-    public float HorizontalVelocity;
-    public bool HasHorizontalVelocity;
+    public Vector2 RequestVelocity;
+    public bool HasActionVelocity;
+    public bool IgnoreJumpCut;
+    public bool DisableJump;
 }

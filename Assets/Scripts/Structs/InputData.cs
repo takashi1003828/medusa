@@ -6,4 +6,6 @@ public struct InputData
     public bool JumpHeld;
     public bool SlidePressed;
     public bool SlideHeld;
+    public bool GrabPressed;
+    public bool GrabHeld;
 }

@@ -59,8 +59,8 @@ public class SlideAction : ActionBase
 
     private void ApplyMovementRequest(ref MovementRequest movementRequest)
     {
-        movementRequest.HorizontalVelocity = _slideSpeed;
-        movementRequest.HasHorizontalVelocity = true;
+        movementRequest.RequestVelocity.x = _slideSpeed;
+        movementRequest.HasActionVelocity = true;
     }
 
     private void ApplySlideCollider()

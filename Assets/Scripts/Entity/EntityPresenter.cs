@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using Unity.VisualScripting;
+using UnityEngine.TextCore;
 
 public class EntityPresenter : MonoBehaviour, IPoolable
 {
@@ -20,6 +21,7 @@ public class EntityPresenter : MonoBehaviour, IPoolable
 
     public event Action<LocomotionState, LocomotionState> OnLocomotionStateChanged;
     public event Action<ReactionState, ReactionState> OnReactionStateChanged;
+    public float FacingDirection {get; private set;} = 1f;
 
     void Awake()
     {
@@ -47,6 +49,10 @@ public class EntityPresenter : MonoBehaviour, IPoolable
     void Update()
     {
         Tick(Time.deltaTime);
+    }
+    public void SetPosition(Vector2 position)
+    {
+        transform.position = position;
     }
     //リアクション処理
     public bool TryStartReaction(ReactionState reaction)
@@ -80,6 +86,8 @@ public class EntityPresenter : MonoBehaviour, IPoolable
         }
         //入力取得
         InputData entityInputData = _inputReader.GetInputData(_movementResult.Collision, deltaTime);
+        //向き更新
+        UpdateFacingDirection(entityInputData.MoveAxis);
         //アクションによる動作リクエストの初期化
         MovementRequest movementRequest = default;
         if (_actionController != null)
@@ -133,6 +141,15 @@ public class EntityPresenter : MonoBehaviour, IPoolable
         return true;
     }
 
+    private void UpdateFacingDirection(float moveAxis)
+    {
+        if(moveAxis == 0)
+        {
+            return;
+        }
+        FacingDirection = 1 * Mathf.Sign(moveAxis); 
+    }
+
     void OnDrawGizmosSelected()
     {
         _collisionChecker?.DrawGizmos();
@@ -140,6 +157,7 @@ public class EntityPresenter : MonoBehaviour, IPoolable
 
     void IPoolable.OnSpawn()
     {
+        FacingDirection = 1;
         _movementResult = default;
         _reactionController.ResetReaction();
         _entityMovement.ResetEntityMovement();
