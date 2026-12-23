@@ -3,23 +3,48 @@ using UnityEngine;
 
 public class EnemyPool : MonoBehaviour
 {
-    [SerializeField] private EntityPresenter _enemyPrefab;
-    [SerializeField] private int _initialPoolSize;
+    [SerializeField] private Enemy _enemyPrefab;
+    [SerializeField] private MedusaController _medusaController;
+    [SerializeField] private PetrifiedEnemyManager _petrifiedEnemyManager;
+    [SerializeField] private Camera _camera;
+    [SerializeField, Min(0)] private int _initialPoolSize;
+    private bool _isInitialized;
 
-    private Stack<EntityPresenter> _pool = new();
+    private Stack<Enemy> _pool = new();
     void Awake()
     {
+        if(_enemyPrefab == null ||
+        _medusaController == null ||
+        _petrifiedEnemyManager == null ||
+        _camera == null)
+        {
+            Debug.LogError($"{this}SerializeFieldが未割り当てです。");
+            enabled = false;
+            return;
+        }
+        //プレハブの成功判断
+        if(!_enemyPrefab.ValidateReferences())
+        {
+            enabled = false;
+            return;
+        }
         //initialPoolSize分のオブジェクトを作成しておく。
         for(int i = 0; i < _initialPoolSize; i++)
         {
-            EntityPresenter newEnemy = CreateEnemy();
+            Enemy newEnemy = CreateEnemy();
             newEnemy.gameObject.SetActive(false);
             _pool.Push(newEnemy);
         }
+        _isInitialized = true;
     }
-    public EntityPresenter Get(Vector3 position)
+    public Enemy Get(Vector3 position)
     {
-        EntityPresenter newEnemy;
+        if(!_isInitialized)
+        {
+            Debug.LogError("Poolの初期化が失敗しています。",this);
+            return null;
+        }
+        Enemy newEnemy;
         if(_pool.Count > 0)
         {
             newEnemy = _pool.Pop();
@@ -28,33 +53,26 @@ public class EnemyPool : MonoBehaviour
         {
             newEnemy = CreateEnemy();
         }
-        newEnemy.transform.position = position;
-        newEnemy.gameObject.SetActive(true);
-        IPoolable[] poolables = newEnemy.GetComponents<IPoolable>();
-        foreach(IPoolable poolable in poolables)
-        {
-            poolable.OnSpawn();
-        }
+        newEnemy.Spawn(position);
         return newEnemy;
     }
 
-    public void Release(EntityPresenter enemy)
+    public void Release(Enemy enemy)
     {
         if(enemy == null || _pool.Contains(enemy))
         {
             return;
         }
-        IPoolable[] poolables = enemy.GetComponents<IPoolable>();
-        foreach(IPoolable poolable in poolables)
-        {
-            poolable.OnDespawn();
-        }
-        enemy.gameObject.SetActive(false);
+        enemy.Despawn();
         _pool.Push(enemy);
     }
-    private EntityPresenter CreateEnemy()
+    private Enemy CreateEnemy()
     {
-        return Instantiate(_enemyPrefab, transform);
+        //エネミーを初期化して作成。
+        Enemy enemy = Instantiate(_enemyPrefab, transform);
+        enemy.Initialize(_medusaController,_petrifiedEnemyManager, _camera);
+        return enemy;
+
     }
 
 }

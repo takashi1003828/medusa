@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 73106521982983459}
   - component: {fileID: 3269030247221657208}
   - component: {fileID: 682270584720775987}
+  - component: {fileID: 431262964948891291}
+  - component: {fileID: -565085345360418889}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -143,6 +145,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDetectionTarget
   _entityPresenter: {fileID: 7078553942037942277}
   _medusaDitectionTarget: {fileID: 73106521982983459}
+  _enemy: {fileID: 431262964948891291}
 --- !u!114 &682270584720775987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159,6 +162,34 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   _entityCollider: {fileID: 726685291476083418}
+--- !u!114 &431262964948891291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1035213211429714807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de4da9f96b82b43c496e45104854ae40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  _medusaDetectiontarget: {fileID: 73106521982983459}
+  _enemyDetectedAction: {fileID: 3269030247221657208}
+  _screenExitDetector: {fileID: -565085345360418889}
+--- !u!114 &-565085345360418889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1035213211429714807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1eaa67ac62f4368a353d72168d52fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScreenExitDetector
+  _screenMargin: 0.2
 --- !u!1 &2308247302091994230
 GameObject:
   m_ObjectHideFlags: 0
