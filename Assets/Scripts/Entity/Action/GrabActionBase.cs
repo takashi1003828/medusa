@@ -47,7 +47,7 @@ public abstract class GrabActionBase : ActionBase
         {
             return false;
         }
-        if (target == _entityPresenter || !CanGrabTarget(target))
+        if (target == _entityPresenter)
         {
             return false;
         }
@@ -67,10 +67,6 @@ public abstract class GrabActionBase : ActionBase
         }
         GrabbedTarget.EndReaction(ReactionState.Reatraint);
         GrabbedTarget = null;
-    }
-    protected virtual bool CanGrabTarget(EntityPresenter target)
-    {
-        return true;
     }
     protected bool TryGetGrabTarget(out EntityPresenter target)
     {
@@ -121,6 +117,14 @@ public abstract class GrabActionBase : ActionBase
             facingOffset.x *= _entityPresenter.FacingDirection;
             return (Vector2)transform.position + facingOffset;
         }
+    }
+    protected void SetMovementRequest(ref MovementRequest movementRequest ,in MovementResult movementResult)
+    {
+        //動けないかつ重力は通常
+        movementRequest.HasActionVelocity = true;
+        movementRequest.IgnoreJumpCut = true;
+        movementRequest.DisableJump = true;
+        movementRequest.RequestVelocity = new Vector2(0f, movementResult.Velocity.y);
     }
 
 }

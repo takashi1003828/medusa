@@ -38,23 +38,7 @@ public class PlayerGrabAction : GrabActionBase
     {
         ReleaseGrab();
     }
-    protected override bool CanGrabTarget(EntityPresenter target)
-    {
-        //プレイヤーのみの判定。見つかっていると捕まえられない
-        if (!target.TryGetComponent<EnemyInput>(out var enemyInput))
-        {
-            return false;
-        }
-        return enemyInput.CanBeGrabbed;
-    }
-    private void SetMovementRequest(ref MovementRequest movementRequest ,in MovementResult movementResult)
-    {
-        //動けないかつ重力は通常
-        movementRequest.HasActionVelocity = true;
-        movementRequest.IgnoreJumpCut = true;
-        movementRequest.DisableJump = true;
-        movementRequest.RequestVelocity = new Vector2(0f, movementResult.Velocity.y);
-    }
+    
     private bool TryThrowGrabbedTarget(float direction)
     {
         if(direction == 0)

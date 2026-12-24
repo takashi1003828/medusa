@@ -23,15 +23,6 @@ public class EnemyInput : InputReaderBase, IPoolable
     {
         TryGetComponent<EntityPresenter>(out _enemyPresenter);
     }
-    void OnEnable()
-    {
-        _enemyPresenter.OnReactionStateChanged += ReleaseGrabOnPetrification;
-    }
-    void OnDisable()
-    {
-        _enemyPresenter.OnReactionStateChanged -= ReleaseGrabOnPetrification;
-        _stateMachine.InterruptGrab();
-    }
     public override void SetUpInput(Collider2D collider)
     {
 
@@ -40,15 +31,12 @@ public class EnemyInput : InputReaderBase, IPoolable
     public override InputData GetInputData(in CollisionData collisionData, in float deltaTime)
     {
         InputData inputData = default;
-
         EnemyState previousState = _stateMachine.CurrentEnemyState;
 
         //ステートとプレイヤーへの方向を取得
         float directionToPlayer = _stateMachine.Tick(_patrolDirection, collisionData, deltaTime);
-
         //反転処理
-        bool isTurn = previousState != EnemyState.TurnWait && _stateMachine.CurrentEnemyState == EnemyState.TurnWait;
-        if (isTurn)
+        if (CheckStateChangeThisFrameTarget(previousState,EnemyState.TurnWait))
         {
             _patrolDirection *= -1f;
         }
@@ -63,22 +51,25 @@ public class EnemyInput : InputReaderBase, IPoolable
                 inputData.DashHeld = true;
                 break;
             case EnemyState.TurnWait:
-
+                break;
             case EnemyState.Grab:
+                inputData.GrabHeld = true;
+                break;
             case EnemyState.Recovery:
                 inputData.MoveAxis = 0f;
                 break;
         }
-
+        if(CheckStateChangeThisFrameTarget(previousState, EnemyState.Grab))
+        {
+            inputData.GrabPressed = true;
+        }
         return inputData;
     }
 
-    private void ReleaseGrabOnPetrification(ReactionState previous, ReactionState current)
+    private bool CheckStateChangeThisFrameTarget(EnemyState previous,EnemyState targetState)
     {
-        if (current == ReactionState.Petrification)
-        {
-            _stateMachine.InterruptGrab();
-        }
+        //変化した瞬間を検知
+        return previous != targetState && _stateMachine.CurrentEnemyState == targetState; 
     }
 
     void IPoolable.OnSpawn()
