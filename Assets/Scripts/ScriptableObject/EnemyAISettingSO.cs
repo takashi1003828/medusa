@@ -7,6 +7,7 @@ public class EnemyAISettingSO : ScriptableObject
     [SerializeField] private float _turnWaitTime = 0.5f;
     [SerializeField] private float _grabTime = 2f;
     [SerializeField] private float _recoveryTime = 2f;
+    [SerializeField] private float _chaseTurnTime = 0.5f;
     [Header("探索設定")]
     [SerializeField] private float _searchRadius = 5f;
     [Header("レイヤー")]
@@ -17,6 +18,7 @@ public class EnemyAISettingSO : ScriptableObject
     public float SearchRadius => _searchRadius;
     public float GrabTime => _grabTime;
     public float RecoveryTime => _recoveryTime;
+    public float ChaseTurnTime => _chaseTurnTime;
     public LayerMask TargetLayer => _targetLayer;
     public LayerMask TerrainLayer => _terrainLayer;
 }

@@ -34,9 +34,9 @@ public class EnemyInput : InputReaderBase, IPoolable
         EnemyState previousState = _stateMachine.CurrentEnemyState;
 
         //ステートとプレイヤーへの方向を取得
-        float directionToPlayer = _stateMachine.Tick(_patrolDirection, collisionData, deltaTime);
+        float directionToPlayer = _stateMachine.Tick(_enemyPresenter.FacingDirection, _patrolDirection, collisionData, deltaTime);
         //反転処理
-        if (CheckStateChangeThisFrameTarget(previousState,EnemyState.TurnWait))
+        if (CheckStateChangeThisFrameTarget(previousState, EnemyState.TurnWait))
         {
             _patrolDirection *= -1f;
         }
@@ -50,6 +50,9 @@ public class EnemyInput : InputReaderBase, IPoolable
                 inputData.MoveAxis = directionToPlayer;
                 inputData.DashHeld = true;
                 break;
+            case EnemyState.ChaseTurnWait:
+                inputData.MoveAxis = 0f;
+                break;
             case EnemyState.TurnWait:
                 break;
             case EnemyState.Grab:
@@ -59,17 +62,17 @@ public class EnemyInput : InputReaderBase, IPoolable
                 inputData.MoveAxis = 0f;
                 break;
         }
-        if(CheckStateChangeThisFrameTarget(previousState, EnemyState.Grab))
+        if (CheckStateChangeThisFrameTarget(previousState, EnemyState.Grab))
         {
             inputData.GrabPressed = true;
         }
         return inputData;
     }
 
-    private bool CheckStateChangeThisFrameTarget(EnemyState previous,EnemyState targetState)
+    private bool CheckStateChangeThisFrameTarget(EnemyState previous, EnemyState targetState)
     {
         //変化した瞬間を検知
-        return previous != targetState && _stateMachine.CurrentEnemyState == targetState; 
+        return previous != targetState && _stateMachine.CurrentEnemyState == targetState;
     }
 
     void IPoolable.OnSpawn()
