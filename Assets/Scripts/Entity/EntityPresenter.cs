@@ -48,6 +48,10 @@ public class EntityPresenter : MonoBehaviour, IPoolable
     }
     void Update()
     {
+        if(Time.deltaTime == 0f)
+        {
+            return;
+        }
         Tick(Time.deltaTime);
     }
     public void SetPosition(Vector2 position)
