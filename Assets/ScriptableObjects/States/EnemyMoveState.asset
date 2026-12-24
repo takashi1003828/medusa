@@ -17,7 +17,7 @@ MonoBehaviour:
   _deceleration: 60
   _gravity: -9.81
   _maxWalkSpeed: 3
-  _maxDashSpeed: 5
+  _maxDashSpeed: 7
   _maxFallSpeed: 20
   _jumpHeight: 3
   _jumpCutMultiplier: 3
@@ -30,7 +30,6 @@ MonoBehaviour:
   _slideCollider: {x: 1.7, y: 0.8}
   _slideOffset: {x: 0, y: -0.45}
   _throwDistance: {x: 6, y: 3}
-  _grabSize: {x: 1, y: 2}
+  _grabSize: {x: 1, y: 1}
   _grabOffset: {x: 1, y: 0}
   _throwWaitTime: 0.15
-  _enemyGrabTime: 0.8
