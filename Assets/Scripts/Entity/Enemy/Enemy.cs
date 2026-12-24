@@ -6,6 +6,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private MedusaDetectionTarget _medusaDetectiontarget;
     [SerializeField] private EnemyDetectedAction _enemyDetectedAction;
     [SerializeField] private ScreenExitDetector _screenExitDetector;
+    [SerializeField] private PetrifiedHideArea _petrifiedHideArea;
 
     public event Action<Enemy> OnDespawnRequested;
     public event Action<Enemy> OnPetrefied;
@@ -40,6 +41,7 @@ public class Enemy : MonoBehaviour
         _medusaDetectiontarget.Initialize(medusaController);
         _enemyDetectedAction.Initialize(petrifiedEnemyManager);
         _screenExitDetector.Initialize(camera);
+        _petrifiedHideArea.Initialize(medusaController);
     }
 
     public void Spawn(Vector3 position)
@@ -65,9 +67,10 @@ public class Enemy : MonoBehaviour
     {
         if(_medusaDetectiontarget == null ||
         _enemyDetectedAction == null ||
-        _screenExitDetector == null)
+        _screenExitDetector == null ||
+        _petrifiedHideArea == null)
         {
-            Debug.LogError("EnemyにDetectionTargetが設定されていません");
+            Debug.LogError("EnemyにSerializeFieldが割り当てられていません");
             return false;
         }
         return true;

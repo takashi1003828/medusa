@@ -9,6 +9,7 @@ public class MedusaController : MonoBehaviour
 
     //メデューサが瞳を向けたというアクション
     public event Action OnGaze;
+    public event Action OnGazeCompleted;
 
     void Awake()
     {
@@ -42,6 +43,7 @@ public class MedusaController : MonoBehaviour
         try
         {
         OnGaze?.Invoke();
+        OnGazeCompleted?.Invoke();
         }
         finally
         {
