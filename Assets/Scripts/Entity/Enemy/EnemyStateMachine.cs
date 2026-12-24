@@ -7,7 +7,6 @@ public class EnemyStateMachine
     private EnemyAISettingSO _enemyAIState;
 
     private float _stateTimer;
-    private EntityPresenter _grabbedTarget;
     public EnemyStateMachine(EnemyAISettingSO enemyAISetting, Collider2D collider)
     {
         _enemyRule = new EnemyRule(enemyAISetting, collider);
@@ -48,7 +47,7 @@ public class EnemyStateMachine
                 }
                 break;
             case EnemyState.Chase:
-                if (enemySensingData.IsPlayerTouching && TryGrab(enemySensingData.PlayerPresenter))
+                if (enemySensingData.IsPlayerTouching)
                 {
                     ChangeState(EnemyState.Grab);
                 }
@@ -81,15 +80,6 @@ public class EnemyStateMachine
     {
         ChangeState(EnemyState.Patrol);
         _stateTimer = default;
-        _grabbedTarget = null;
-    }
-    public void InterruptGrab()
-    {
-        if (CurrentEnemyState != EnemyState.Grab)
-        {
-            return;
-        }
-        ChangeState(EnemyState.Recovery);
     }
     private void ChangeState(EnemyState nextState)
     {
@@ -107,38 +97,8 @@ public class EnemyStateMachine
     }
     private void OnExitState(EnemyState state)
     {
-        //ステート解除時に解放
-        if (state == EnemyState.Grab)
-        {
-            ReleaseGrab();
-        }
+        //ステート解除時の処理
     }
-
-    private bool TryGrab(EntityPresenter target)
-    {
-        if (target == null)
-        {
-            return false;
-        }
-        if (!target.TryStartReaction(ReactionState.Reatraint))
-        {
-            return false;
-        }
-        _grabbedTarget = target;
-        return true;
-    }
-
-    private void ReleaseGrab()
-    {
-        if (_grabbedTarget == null)
-        {
-            return;
-        }
-        //解放処理
-        _grabbedTarget.EndReaction(ReactionState.Reatraint);
-        _grabbedTarget = null;
-    }
-
 
     private void ResetTimer(EnemyState state)
     {

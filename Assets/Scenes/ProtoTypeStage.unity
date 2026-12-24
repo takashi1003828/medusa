@@ -119,54 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &82161016
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 82161017}
-  - component: {fileID: 82161018}
-  m_Layer: 0
-  m_Name: AreaEnemySpawner (6)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &82161017
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 82161016}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 11.01, y: 5.56, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1152753672}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &82161018
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 82161016}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 115399f8f245c494780a0e846d4cd3f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AreaEntitySpawner
-  _enemyPool: {fileID: 372709499}
-  _player: {fileID: 2033724250}
-  _spawnDistance: 10
-  _resetDistance: 15
 --- !u!1 &372709498
 GameObject:
   m_ObjectHideFlags: 0
@@ -729,54 +681,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &691806817
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 691806818}
-  - component: {fileID: 691806819}
-  m_Layer: 0
-  m_Name: AreaEnemySpawner (5)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &691806818
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 691806817}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 5.57, y: 5.38, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1152753672}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &691806819
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 691806817}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 115399f8f245c494780a0e846d4cd3f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AreaEntitySpawner
-  _enemyPool: {fileID: 372709499}
-  _player: {fileID: 2033724250}
-  _spawnDistance: 10
-  _resetDistance: 15
 --- !u!1 &738713695
 GameObject:
   m_ObjectHideFlags: 0
@@ -955,54 +859,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4298950890146956929, guid: 338108c29715c404185a4b927c03f6fe, type: 3}
   m_PrefabInstance: {fileID: 4122178205541663864}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &892511378
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 892511379}
-  - component: {fileID: 892511380}
-  m_Layer: 0
-  m_Name: AreaEnemySpawner (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &892511379
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 892511378}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6.55, y: 3.46, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1152753672}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &892511380
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 892511378}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 115399f8f245c494780a0e846d4cd3f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AreaEntitySpawner
-  _enemyPool: {fileID: 372709499}
-  _player: {fileID: 2033724250}
-  _spawnDistance: 10
-  _resetDistance: 15
 --- !u!1 &963781183
 GameObject:
   m_ObjectHideFlags: 0
@@ -1479,12 +1335,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1696457920}
-  - {fileID: 892511379}
-  - {fileID: 2102771316}
-  - {fileID: 1416779753}
-  - {fileID: 1838746876}
-  - {fileID: 691806818}
-  - {fileID: 82161017}
   m_Father: {fileID: 738713696}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1297821463
@@ -1661,54 +1511,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1416779752
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1416779753}
-  - component: {fileID: 1416779754}
-  m_Layer: 0
-  m_Name: AreaEnemySpawner (3)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1416779753
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1416779752}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 16.07, y: 3.03, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1152753672}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1416779754
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1416779752}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 115399f8f245c494780a0e846d4cd3f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AreaEntitySpawner
-  _enemyPool: {fileID: 372709499}
-  _player: {fileID: 2033724250}
-  _spawnDistance: 10
-  _resetDistance: 15
 --- !u!1 &1454405222
 GameObject:
   m_ObjectHideFlags: 0
@@ -1842,7 +1644,7 @@ Transform:
   m_GameObject: {fileID: 1696457919}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.51, y: 5.63, z: 0}
+  m_LocalPosition: {x: -7.06, y: 4.15, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1863,7 +1665,7 @@ MonoBehaviour:
   _enemyPool: {fileID: 372709499}
   _player: {fileID: 2033724250}
   _spawnDistance: 10
-  _resetDistance: 15
+  _resetDistance: 12
 --- !u!20 &1709598836 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 5249376145673588189, guid: 7295a59190512480cac9fece4af9630f, type: 3}
@@ -1939,54 +1741,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9111379825927330163, guid: 394e8b28aacaf494b960c4fa82a84fa0, type: 3}
   m_PrefabInstance: {fileID: 1734195903}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1838746875
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1838746876}
-  - component: {fileID: 1838746877}
-  m_Layer: 0
-  m_Name: AreaEnemySpawner (4)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1838746876
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1838746875}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.88, y: 3.14, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1152753672}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1838746877
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1838746875}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 115399f8f245c494780a0e846d4cd3f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AreaEntitySpawner
-  _enemyPool: {fileID: 372709499}
-  _player: {fileID: 2033724250}
-  _spawnDistance: 10
-  _resetDistance: 15
 --- !u!1 &1856416698
 GameObject:
   m_ObjectHideFlags: 0
@@ -2103,6 +1857,24 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6087874899520958404, guid: 338108c29715c404185a4b927c03f6fe, type: 3}
   m_PrefabInstance: {fileID: 4122178205541663864}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2033724252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851314493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c49b3ad0fe2e84ff6907c93e08024f22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGrabAction
+  _moveState: {fileID: 11400000, guid: 3b7b7c8d45dab4eafb74d3c7676338d4, type: 2}
+  _entityPresenter: {fileID: 2033724231}
+  _targetLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  _holdOffset: 0.5
 --- !u!1 &2059563644
 GameObject:
   m_ObjectHideFlags: 0
@@ -2149,54 +1921,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2102771315
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2102771316}
-  - component: {fileID: 2102771317}
-  m_Layer: 0
-  m_Name: AreaEnemySpawner (2)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2102771316
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2102771315}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.88, y: 3.14, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1152753672}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2102771317
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2102771315}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 115399f8f245c494780a0e846d4cd3f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AreaEntitySpawner
-  _enemyPool: {fileID: 372709499}
-  _player: {fileID: 2033724250}
-  _spawnDistance: 10
-  _resetDistance: 15
 --- !u!1001 &4122178205541663864
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2273,6 +1997,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4298950890146956929, guid: 338108c29715c404185a4b927c03f6fe, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2033724246}
+    - targetCorrespondingSourceObject: {fileID: 4298950890146956929, guid: 338108c29715c404185a4b927c03f6fe, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2033724252}
   m_SourcePrefab: {fileID: 100100000, guid: 338108c29715c404185a4b927c03f6fe, type: 3}
 --- !u!1001 &5834095514305822389
 PrefabInstance:

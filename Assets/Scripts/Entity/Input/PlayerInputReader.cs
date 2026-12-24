@@ -9,11 +9,13 @@ public class PlayerInputReader : InputReaderBase
     private InputAction _move;
     private InputAction _sprint;
     private InputAction _crouch;
+    private InputAction _grab;
 
     private const string _jumpActionPath = "Player/Jump";
     private const string _moveActionPath = "Player/Move";
     private const string _sprintActionPath = "Player/Sprint";
     private const string _crouchActionPath = "Player/Crouch";
+    private const string _grabActionPath = "Player/Grab";
 
     private void Awake()
     {
@@ -24,14 +26,15 @@ public class PlayerInputReader : InputReaderBase
             _move = InputSystem.actions.FindAction(_moveActionPath, throwIfNotFound: true);
             _sprint = InputSystem.actions.FindAction(_sprintActionPath, throwIfNotFound: true);
             _crouch = InputSystem.actions.FindAction(_crouchActionPath, throwIfNotFound: true);
+            _grab = InputSystem.actions.FindAction(_grabActionPath, throwIfNotFound: true);
         }
-        catch(KeyNotFoundException e)
+        catch (KeyNotFoundException e)
         {
             Debug.LogError($"指定されたアクションが見つかりません: {e.Message}");
             enabled = false;
             return;
         }
-        catch(NullReferenceException)
+        catch (NullReferenceException)
         {
             Debug.LogError("InputActionAsset がアサインされていません。");
             enabled = false;
@@ -42,7 +45,7 @@ public class PlayerInputReader : InputReaderBase
     {
         //Enemyのみ
     }
-    override public InputData GetInputData(in CollisionData collisionData,in float deltaTime)
+    override public InputData GetInputData(in CollisionData collisionData, in float deltaTime)
     {
         InputData inputData = default;
         //左右移動
@@ -55,9 +58,12 @@ public class PlayerInputReader : InputReaderBase
         //スライディング
         inputData.SlidePressed = _crouch.WasPressedThisFrame();
         inputData.SlideHeld = _crouch.IsPressed();
+        //掴み
+        inputData.GrabPressed = _grab.WasPressedThisFrame();
+        inputData.GrabHeld = _grab.IsPressed();
 
         return inputData;
 
     }
-    
+
 }
