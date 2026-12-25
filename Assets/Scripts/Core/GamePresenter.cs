@@ -9,6 +9,8 @@ public class GamePresenter : MonoBehaviour
     private GameState _currentGameState;
     private InputAction _retryAction;
     private string _retryPath = "Game/Retry";
+    public event Action<GameState, GameState> OnGameStateChanged;
+    public GameState CurrentGameState => _currentGameState;
     [SerializeField] private PlayerDetectedAction _playerDetectedAction;
     [SerializeField] private PlayerClearChecker _playerClearChecker;
     void Awake()
@@ -81,7 +83,9 @@ public class GamePresenter : MonoBehaviour
         {
             return;
         }
+        GameState previousGameState = _currentGameState;
         _currentGameState = nextState;
+        OnGameStateChanged?.Invoke(previousGameState, _currentGameState);
         UpdateRetryAvailability();
     }
     private bool LimitStateChange(GameState nextState)
