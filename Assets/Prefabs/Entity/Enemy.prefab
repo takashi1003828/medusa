@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 4148953362146146686}
   - component: {fileID: 5059472301073515915}
   - component: {fileID: 1188645719515148679}
+  - component: {fileID: -6530049026098826607}
   m_Layer: 9
   m_Name: Enemy
   m_TagString: Untagged
@@ -254,6 +255,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PetrifiedHideArea
   _petrifiedHideArea: {fileID: 959839107747368903}
   _entityPresenter: {fileID: 6261583207057347635}
+--- !u!114 &-6530049026098826607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7966154091090904586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bda60ccbd7c4a4aeea054bd9e0b23162, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisual
+  _entityPresenter: {fileID: 6261583207057347635}
+  _spriteRenderer: {fileID: 7900991584380200157}
+  _normalOrder: 20
+  _petrifiedOrder: 5
 --- !u!1 &8160319511024318924
 GameObject:
   m_ObjectHideFlags: 0
