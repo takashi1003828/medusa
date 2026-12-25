@@ -23,7 +23,7 @@ GameObject:
   - component: {fileID: 1188645719515148679}
   - component: {fileID: -6530049026098826607}
   m_Layer: 9
-  m_Name: Enemy
+  m_Name: LeftStartEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -120,7 +120,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63aaaf2eb7fa649a7bbad2e9d43ec03b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyInput
-  _initialpatrolDirection: -1
+  _initialpatrolDirection: 1
   _enemyAISetting: {fileID: 11400000, guid: 9cb72501028954bfd97535c1e8095fb9, type: 2}
   _enemyPresenter: {fileID: 6261583207057347635}
 --- !u!114 &5752554382525103550
