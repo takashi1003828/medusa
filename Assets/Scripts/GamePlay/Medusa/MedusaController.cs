@@ -5,7 +5,7 @@ public class MedusaController : MonoBehaviour
 {
     [SerializeField] MedusaTimer _medusaTimer;
     private const int _maxTimer = 11;
-    private const int _minTimer = 3;
+    private const int _minTimer = 7;
 
     //メデューサが瞳を向けたというアクション
     public event Action OnGaze;
