@@ -1,5 +1,7 @@
 public enum ActionState
 {
     Normal,
-    Sliding
+    Sliding,
+    Grab,
+    Thrown
 }

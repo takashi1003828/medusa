@@ -1,9 +1,13 @@
+using System;
 using UnityEngine;
 
 public class ActionController : MonoBehaviour
 {
     private ActionBase[] _actions;
     private ActionBase _currentAction;
+    private ActionState _currentActionState;
+    public ActionState CurrentActionState => _currentActionState;
+    public event Action<ActionState,ActionState> OnChangeActionState;
 
     void Awake()
     {
@@ -39,8 +43,10 @@ public class ActionController : MonoBehaviour
             {
                 continue;
             }
+            ActionState nextActionState;
             _currentAction = action;
-            _currentAction.Enter(inputData, movementResult, ref movementRequest);
+            _currentAction.Enter(inputData, movementResult, ref movementRequest, out nextActionState);
+            ChangeActionState(nextActionState);
             return;
         }
     }
@@ -52,5 +58,16 @@ public class ActionController : MonoBehaviour
         }
         _currentAction.Exit();
         _currentAction = null;
+        ChangeActionState(ActionState.Normal);
+    }
+    private void ChangeActionState(ActionState nextAction)
+    {
+        if(_currentActionState == nextAction)
+        {
+            return;
+        }
+        ActionState previousAction = _currentActionState;
+        _currentActionState = nextAction;
+        OnChangeActionState?.Invoke(previousAction, _currentActionState);
     }
 }
