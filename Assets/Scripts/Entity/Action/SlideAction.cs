@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 public class SlideAction : ActionBase
@@ -30,8 +31,9 @@ public class SlideAction : ActionBase
         return canStart;
     }
 
-    public override void Enter(in InputData inputData, in MovementResult movementResult, ref MovementRequest movementRequest)
+    public override void Enter(in InputData inputData, in MovementResult movementResult, ref MovementRequest movementRequest, out ActionState actionState)
     {
+        actionState = ActionState.Sliding;
         _slideTimer = _moveStateSO.SlideDuration;
         _slideDirection = Mathf.Sign(inputData.MoveAxis);
         _slideSpeed = _moveStateSO.SlideInitialSpeed * _slideDirection;

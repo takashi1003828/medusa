@@ -151,6 +151,11 @@ public class EntityPresenter : MonoBehaviour, IPoolable
         {
             return;
         }
+        if(_actionController != null &&
+        _actionController.CurrentActionState == ActionState.Sliding)
+        {
+            return;
+        }
         FacingDirection = 1 * Mathf.Sign(moveAxis); 
     }
 

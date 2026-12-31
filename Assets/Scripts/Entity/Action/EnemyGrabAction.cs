@@ -1,3 +1,4 @@
+using System;
 using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 
@@ -8,8 +9,9 @@ public class EnemyGrabAction : GrabActionBase
         bool canEnter = movementResult.Collision.IsGrounded && inputData.GrabPressed;
         return canEnter;
     }
-    public override void Enter(in InputData inputData, in MovementResult movementResult, ref MovementRequest movementRequest)
+    public override void Enter(in InputData inputData, in MovementResult movementResult, ref MovementRequest movementRequest, out ActionState actionState)
     {
+        actionState = ActionState.Grab;
         SetMovementRequest(ref movementRequest, in movementResult);
         TryGrab();
     }

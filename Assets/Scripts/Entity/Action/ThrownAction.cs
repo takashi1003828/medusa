@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class ThrownAction : ActionBase
@@ -29,8 +30,9 @@ public class ThrownAction : ActionBase
         //投げられたことを通知
         return _isStartThrown;
     }
-    public override void Enter(in InputData inputData, in MovementResult movementResult, ref MovementRequest movementRequest)
+    public override void Enter(in InputData inputData, in MovementResult movementResult, ref MovementRequest movementRequest, out ActionState actionState)
     {
+        actionState = ActionState.Thrown;
         //ここで初速を与える。
         _isStartThrown = false;
         ApplyThrowState(ref movementRequest);
